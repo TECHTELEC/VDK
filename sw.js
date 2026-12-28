@@ -1,6 +1,6 @@
 /* Synthèse vols de câbles : fonctionnement hors ligne.
    La page est rechargée depuis GitHub quand il y a du réseau (mises à jour), sinon la copie en cache est utilisée. */
-const CACHE = "vols-cables-2026-11-07";
+const CACHE = "vols-cables-2026-12-28";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
